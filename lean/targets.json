@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-040920-6DC0-UniformCutoffBoundForTheFiveDimensionalLatticeSeries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $q\\ge 0$, $n\\in\\mathbb{Z}^5$, and $\\epsilon>0$, define the cutoff series\n\n$$\n\\phi_\\epsilon(q,n)=\n\\sum_{(m_1,m_2)\\in(\\mathbb{Z}^5)^2}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n\\left|\\zeta\\bigl(\\epsilon(m_1-m_2)\\bigr)\\right|^2\n\\left|\\zeta(\\epsilon m_2)\\right|^2.\n$$\n\nwhere the kernel is given by\n\n$$\n\\begin{aligned}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n&= |2\\pi(n-m_1)|^2\\,\\psi(n-m_1,m_1)\n\\int_0^q e^{-|2\\pi(n-m_1)|^4(q-\\alpha)} \\\\\n&\\quad\\cdot\n\\left(\\int_{[0,\\alpha]^2}\ne^{-|2\\pi(m_1-m_2)|^4(q+\\alpha-2v_1)-|2\\pi m_2|^4(q+\\alpha-2v_2)}\n\\,dv_1\\,dv_2\\right)d\\alpha .\n\\end{aligned}\n$$\n\nFor $r\\ge0$ and $u\\in\\mathbb{Z}^5$, set\n\n$$\n\\Delta_\\epsilon(r,u)=\\phi_\\epsilon(r,u)-\\phi_\\epsilon(r,0).\n$$\n\nFor each scalar field $F\\in\\{\\mathbb{R},\\mathbb{C}\\}$ and each fixed admissible cutoff $\\zeta$, ask whether there are real constants $C\\ge0$ and $\\delta>0$ for which the following bound holds for every admissible mask $\\psi$, every $r\\ge0$, every $u\\in\\mathbb{Z}^5$, and all $\\epsilon_1,\\epsilon_2>0$.\n\n$$\n\\left|\\Delta_{\\epsilon_2}(r,u)-\\Delta_{\\epsilon_1}(r,u)\\right|\n\\le C\\,|\\epsilon_2-\\epsilon_1|^\\delta.\n$$\n\nThe constants may depend on the fixed cutoff $\\zeta$. Use the same $\\zeta$ and $\\psi$ in both differences.\n\nAdapted from mathex’s MathOverflow question under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+          "title": "Is the five-dimensional lattice series uniformly Hölder in the cutoff scale after subtracting its value at zero output?",
+          "value": "The estimate asks whether subtracting the zero-mode value alone gives quantitative control of the cutoff scale uniformly over all masks satisfying the frequency comparability condition."
+        },
+        "zh": {
+          "statement": "对 $q\\ge0$、$n\\in\\mathbb{Z}^5$ 和 $\\epsilon>0$，定义截断级数\n\n$$\n\\phi_\\epsilon(q,n)=\n\\sum_{(m_1,m_2)\\in(\\mathbb{Z}^5)^2}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n\\left|\\zeta\\bigl(\\epsilon(m_1-m_2)\\bigr)\\right|^2\n\\left|\\zeta(\\epsilon m_2)\\right|^2.\n$$\n\n其中核函数为\n\n$$\n\\begin{aligned}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n&= |2\\pi(n-m_1)|^2\\,\\psi(n-m_1,m_1)\n\\int_0^q e^{-|2\\pi(n-m_1)|^4(q-\\alpha)} \\\\\n&\\quad\\cdot\n\\left(\\int_{[0,\\alpha]^2}\ne^{-|2\\pi(m_1-m_2)|^4(q+\\alpha-2v_1)-|2\\pi m_2|^4(q+\\alpha-2v_2)}\n\\,dv_1\\,dv_2\\right)d\\alpha .\n\\end{aligned}\n$$\n\n对 $r\\ge0$ 和 $u\\in\\mathbb{Z}^5$，令\n\n$$\n\\Delta_\\epsilon(r,u)=\\phi_\\epsilon(r,u)-\\phi_\\epsilon(r,0).\n$$\n\n对每个标量域 $F\\in\\{\\mathbb{R},\\mathbb{C}\\}$ 及每个固定的合格截断函数 $\\zeta$，问是否存在实常数 $C\\ge0$ 和 $\\delta>0$，使下列估计对每个合格掩膜 $\\psi$、每个 $r\\ge0$、每个 $u\\in\\mathbb{Z}^5$ 和所有 $\\epsilon_1,\\epsilon_2>0$ 都成立。\n\n$$\n\\left|\\Delta_{\\epsilon_2}(r,u)-\\Delta_{\\epsilon_1}(r,u)\\right|\n\\le C\\,|\\epsilon_2-\\epsilon_1|^\\delta.\n$$\n\n常数可依赖于固定的截断函数 $\\zeta$。两个差值使用同一 $\\zeta$ 和同一 $\\psi$。\n\n改编自 mathex 的 MathOverflow 提问，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授权。",
+          "title": "五维格点级数减去零频输出后是否关于截断尺度一致 Hölder 连续？",
+          "value": "这个估计检验仅凭减去零频输出，能否在只要求频率可比的掩膜类上统一控制级数随截断尺度的变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "mathex"
+        ],
+        "locator": "Question 511715, second revision, final estimate after the definition of the zero-output difference",
+        "path": "README.md",
+        "prior_credit": "mathex posed the estimate on MathOverflow. The later Trureturing formalization refutes the full estimate with Euclidean vector norms and real and complex cutoff readings.",
+        "revision": "9ffb0d931355919fe28a0e7ed156597c8386cadb",
+        "sha256": "67aa8a3d8fce7b20233dc84c34a7298313b6182d307ffd32a1da39ae83649011"
+      },
+      "state": "preparing",
+      "target_digest": "bf43f48bd51b8450bd4594013549a502dacc34395f4a6f555a35dd2094dfc501"
+    }
+  }
 }
