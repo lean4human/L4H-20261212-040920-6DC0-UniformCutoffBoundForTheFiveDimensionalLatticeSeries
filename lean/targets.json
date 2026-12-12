@@ -24,6 +24,30 @@
           "value": "这个估计检验仅凭减去零频输出，能否在只要求频率可比的掩膜类上统一控制级数随截断尺度的变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The mask ratios are inclusive. All ordered pairs remain in the series, including zero modes. Time zero and coincident positive scales are covered, with scale zero excluded.",
+        "correspondence": {
+          "conclusion": "For each fixed admissible cutoff the source's affirmative estimate asks for constants valid simultaneously for every admissible mask, time, output and pair of scales, in each of the two scalar readings.",
+          "correspondence": "The complete quoted statement, frozen manuscript and Lean target agree on the summation indices, the three fourth-power rates, zero subtraction and the direction and order of the uniform comparison.",
+          "definitions": "The target reproduces the Euclidean lattice embedding, closed-square time integral, exact Fourier kernel, two squared cutoff factors, full ordered-pair sum and subtraction at zero output.",
+          "hypotheses": "The smooth normalized cutoff has compact support and the mask takes values in the closed unit interval with the stated one-way comparability constraint. Times in the estimate are nonnegative and both scales are positive.",
+          "reviewer": "site-review-WcTM0SW8r9WoOEScdPF9wEmdWPuQEx43WgMN722qIl4",
+          "scope": "The affirmative target covers the complete single question under the disclosed Euclidean, real and complex, and constant-typing conventions. Mathex receives source credit and the fixed Trureturing disproof receives prior-solution credit.",
+          "source_statement": "Mathex's MathOverflow question Bound of series, second revision, asks for the final uniform cutoff estimate after defining the difference from zero output. The fixed dossier quotes the complete question."
+        },
+        "dependencies": "The frozen target uses Mathlib for norms, smoothness, compact support, measure theory, summation and real powers. The fixed Trureturing declaration is a separate proof input.",
+        "domains": "The lattice has five integer coordinates and embeds in real Euclidean five-space. The cutoff can be real-valued or complex-valued, while the mask, kernel, series and final comparison are real.",
+        "evidence": {
+          "audit_sha256": "ac243d9295684377bcd1b93816b6faf04b82f9dcb19a85fe75a2f313047d7fec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6cff3cf396ae67fcec97d89da26c037297f886bff5e2f6d83e0ce4bf4318d5b3"
+        },
+        "nonvacuity": "Normalized smooth compact cutoffs exist, legal masks can be nonzero, and compact support at strictly positive scales gives finite lattice support so the series is a genuine finite-support sum.",
+        "preparer": "site-publication-9ffb0d931355919fe28a0e7ed156597c8386cadb",
+        "reviewer": "site-review-WcTM0SW8r9WoOEScdPF9wEmdWPuQEx43WgMN722qIl4",
+        "source_sha256": "67aa8a3d8fce7b20233dc84c34a7298313b6182d307ffd32a1da39ae83649011",
+        "target_digest": "bf43f48bd51b8450bd4594013549a502dacc34395f4a6f555a35dd2094dfc501"
+      },
       "source": {
         "authors": [
           "mathex"
@@ -34,7 +58,7 @@
         "revision": "9ffb0d931355919fe28a0e7ed156597c8386cadb",
         "sha256": "67aa8a3d8fce7b20233dc84c34a7298313b6182d307ffd32a1da39ae83649011"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf43f48bd51b8450bd4594013549a502dacc34395f4a6f555a35dd2094dfc501"
     }
   }
