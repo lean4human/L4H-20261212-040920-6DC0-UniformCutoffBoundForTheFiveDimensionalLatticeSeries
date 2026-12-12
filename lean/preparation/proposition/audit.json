@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ordered-pair index includes zero and repeated indices. Normalization allows nonzero cutoff factors at the origin and no summation indices are discarded by definition.",
+      "clause": "series",
+      "conclusion": "The real-valued tsum represents the entire series in the question. For an admissible mask and nonnegative time each summand is nonnegative, preserving the nonnegative codomain of the source series.",
+      "definitions": "The summand is the real kernel times two squared cutoff norms evaluated at the scaled difference of the indices and at the scaled second index. Each cutoff argument is cast coordinatewise to Euclidean space.",
+      "dependencies": "The definition uses the product lattice, the exact kernel and the cutoff norm squared in each factor. The reindexing used to see finiteness introduces no extra assumptions into the statement.",
+      "hypotheses": "Compact support of the cutoff and strict positivity of the scale bound both the second index and the difference of the two indices whenever the weight is nonzero.",
+      "nonvacuity": "At any positive scale compact support and lattice discreteness give finitely many possible differences and second indices. Together those two indices determine the first, so the tsum is an actual finite-support sum.",
+      "quantifiers": "For every nonnegative time, lattice output and positive scale, the summation ranges over all ordered pairs of five-dimensional integer vectors.",
+      "scope_and_credit": "The double sum and its two cutoff factors occur in mathex's question. The frozen naming of the mask-dependent kernel makes explicit the dependence already given in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero makes the outer interval integral zero. The sides of the closed square have product Lebesgue measure zero, and a zero frequency causes no division or singularity.",
+      "clause": "kernel",
+      "conclusion": "Lean integrates the exact exponential product over the outer interval and the full inner Cartesian square. The inner time shifts use twice the corresponding coordinate with the same outer integration variable.",
+      "definitions": "The squared frequency of output minus first index multiplies the mask. The outer exponential uses the fourth power of that frequency, and the two inner rates use the fourth powers at the index difference and the second index.",
+      "dependencies": "The formula uses the Mathlib interval integral and the set integral for product Lebesgue measure. The variables of integration have the same independent ranges as those in the source.",
+      "hypotheses": "Nonnegative time is the domain in which the outer interval has the orientation used in the question. Each frequency uses the Euclidean length of the lattice embedding scaled by two times pi.",
+      "nonvacuity": "The inner integrand is continuous on a compact square for each outer time. The nested integral has finite values on the source time domain, as in the fixed Blueprint's time-integral correspondence.",
+      "quantifiers": "The kernel is defined for the output and both summation indices at each time in the series. At each outer integration variable the inner variables range independently over the same closed interval.",
+      "scope_and_credit": "The kernel and its three decay rates are given in mathex's post. Blueprint Definition One dot One also gives an iterated presentation of the same square integral.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization rules out the zero cutoff. The cutoff is defined everywhere on Euclidean space, including arguments outside its support where it vanishes.",
+      "clause": "cutoff",
+      "conclusion": "The Lean cutoff predicate and the manuscript's assumptions require the same three properties, and scalar norms give real absolute value or complex modulus as described in the manuscript.",
+      "definitions": "The domain is real Euclidean five-space. Smoothness is infinite differentiability over the reals, compact support is the Mathlib support predicate, and the value at the origin is the scalar one.",
+      "dependencies": "Mathlib supplies ContDiff, HasCompactSupport and the real and complex normed structures. The target uses smoothness over the real domain in both scalar cases.",
+      "hypotheses": "Only smoothness, compact support and normalization are required. The same cutoff supplies both factors of the summand and all four series values in the comparison.",
+      "nonvacuity": "The fixed upstream result exhibits a real smooth compact bump equal to one at zero. A smooth real bump composed with the real embedding into the complex numbers also gives an admissible complex cutoff.",
+      "quantifiers": "The outer assertion treats all smooth normalized compact cutoffs in each of the real and complex scalar readings, fixing each cutoff before choosing the constants.",
+      "scope_and_credit": "Mathex specified smoothness, compact support and the value at zero. The choice of Euclidean length and the separate real and complex scalar readings are stated conventions of this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both support ratios allow equality. A nonzero value with first index zero forces the second index to be zero, and a zero mask value is admissible at any pair.",
+      "clause": "mask",
+      "conclusion": "The conjunction in LegalMask gives exactly the range and the one-way support restriction of the source and both translations.",
+      "definitions": "The mask takes real values in the closed unit interval. The admissible support is given by the two inclusive Euclidean length comparisons with ratios nine over sixty-four and sixty-four over nine.",
+      "dependencies": "Lean uses the Euclidean norm of the coordinate embedding and the curried representation of a function on an ordered pair. Its range bounds are ordinary real inequalities.",
+      "hypotheses": "A nonzero value triggers the two length inequalities. The range condition is unconditional for all pairs, and admissibility adds no symmetry or partition constraint.",
+      "nonvacuity": "The zero mask is admissible. The fixed upstream witness also supplies a nonzero admissible mask supported at index sums equal to the first lattice unit with the same length restrictions.",
+      "quantifiers": "Every mask in the estimate is checked at every ordered pair of five-dimensional integer vectors. The support implication is required whenever that pair has nonzero mask value.",
+      "scope_and_credit": "The interval and exact ratios come from mathex. The mask that isolates a single output belongs to Trureturing's later disproof and does not enter the admissibility predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Setting the output to zero gives zero difference. At time zero both series vanish. Both cases remain part of the universal bound.",
+      "clause": "delta",
+      "conclusion": "The exact source difference is represented by the Lean delta definition. This operation is applied separately at each positive scale in the outer comparison.",
+      "definitions": "The delta term is the series value at the specified output minus the series value at the zero lattice output. The order of this subtraction matches both languages.",
+      "dependencies": "Both terms use the same complete series and real subtraction, including when the cutoff is complex-valued.",
+      "hypotheses": "All parameters already required for the series remain fixed during this subtraction, with zero used only as the second output argument.",
+      "nonvacuity": "The output runs through the whole lattice and thus includes nonzero vectors. The fixed disproof compares a nonzero output with zero under a legal mask that distinguishes them.",
+      "quantifiers": "For every nonnegative real time, lattice output and positive scale, subtraction evaluates the two series at the same time and scale with the same cutoff and mask.",
+      "scope_and_credit": "The zero-output subtraction is part of the single question posted by mathex. Its value for the mask used in the disproof is a downstream proof fact.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero, output zero and equal positive scales are in scope. The statement also allows arbitrarily large scales and arbitrarily small strictly positive scales.",
+      "clause": "uniformity",
+      "conclusion": "The constants may depend on that fixed cutoff. The estimate uses one pair of constants for all masks, times, outputs and pairs of scales required by mathex's independence list.",
+      "definitions": "The Lean target conjoins separately quantified real and complex assertions. Each branch uses the same UniformEstimate and the same Euclidean domain.",
+      "dependencies": "The explicit conventional formalization in the fixed dossier and Blueprint Definition One dot Six assigns the same real constant types, signs and nested quantifiers as the frozen target.",
+      "hypotheses": "The quantifier prefix requires one admissible cutoff and one admissible mask at a time. The time is any nonnegative real, the output is any lattice point and each scale is strictly positive.",
+      "nonvacuity": "Each scalar branch has normalized compact smooth cutoffs. The estimate applies to all masks including nonzero masks and compares arbitrary time and output data, including data at distinct scales.",
+      "quantifiers": "For each allowable scalar field and every individually fixed cutoff, choose a finite nonnegative real constant and positive real exponent before quantifying over all legal masks, times, outputs and positive scales.",
+      "scope_and_credit": "Mathex specifies independence from mask, time, output and both scales. The cutoff-first order, scalar types and signs are conventional choices disclosed in the frozen formulation and the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For identical positive scales the left side is zero and the powered scale difference is zero for the required positive exponent. Distinct positive scales are also allowed.",
+      "clause": "estimate",
+      "conclusion": "The inequality has the source's less-than-or-equal direction and uses the absolute value of the scale difference as the base. The frozen proposition asserts the bound.",
+      "definitions": "The left side is the absolute value of scale two's zero-output difference minus scale one's. The right side multiplies the constant by the real power of the absolute difference of the scales.",
+      "dependencies": "The comparison uses real absolute value and real exponentiation, and the earlier definitions give the two delta values. The fixed upstream theorem targets the negation of this same assertion.",
+      "hypotheses": "The constant is nonnegative, the exponent is positive and the same fixed cutoff and mask appear on both sides of the scale comparison through the delta terms.",
+      "nonvacuity": "With distinct positive scales the right side is finite and the left side is computed from finite-support series. A legal nonzero mask can give genuinely different values at the two scales.",
+      "quantifiers": "The displayed inequality must hold at all legal masks, nonnegative times, lattice outputs and pairs of positive scales once the cutoff and its two constants are chosen.",
+      "scope_and_credit": "The inequality answers the final line of mathex's single question. Trureturing's later disproof is identified by Theorem One dot Eleven in the fixed Blueprint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6cff3cf396ae67fcec97d89da26c037297f886bff5e2f6d83e0ce4bf4318d5b3",
+  "repository": "lean4human/L4H-20261212-040920-6DC0-UniformCutoffBoundForTheFiveDimensionalLatticeSeries",
+  "reviewer_operation": "site-review-WcTM0SW8r9WoOEScdPF9wEmdWPuQEx43WgMN722qIl4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed dossier preserves the complete second revision of mathex's MathOverflow question, including the series, exact kernel and inner square, cutoff and mask conditions, zero-output subtraction, final inequality and independence list. Each clause below anchors continuous frozen manuscript text to the corresponding Lean text. The manuscript makes its Euclidean, scalar field, sign and fixed-cutoff conventions explicit where the post leaves notation or typing implicit. The quotation has one original question. The Blueprint's subsidiary estimates and the dossier's structured-mask successor suggestion have their own locations in the later work. Source verification used the complete preserved quotation, since the separately recorded MathOverflow HTML snapshot is unavailable.",
+  "source_digest": "67aa8a3d8fce7b20233dc84c34a7298313b6182d307ffd32a1da39ae83649011",
+  "target_id": "proposition"
+}

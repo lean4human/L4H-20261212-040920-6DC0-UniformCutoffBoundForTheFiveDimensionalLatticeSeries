@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $q\\ge 0$, $n\\in\\mathbb{Z}^5$, and $\\epsilon>0$, define the cutoff series\n\n$$\n\\phi_\\epsilon(q,n)=\n\\sum_{(m_1,m_2)\\in(\\mathbb{Z}^5)^2}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n\\left|\\zeta\\bigl(\\epsilon(m_1-m_2)\\bigr)\\right|^2\n\\left|\\zeta(\\epsilon m_2)\\right|^2.\n$$",
+      "id": "series",
+      "lean_fragment": "  let cutoffWeight {F : Type} [NormedAddCommGroup F] (ζ : Space → F)\n      (ε : ℝ) (m₁ m₂ : Lattice) : ℝ :=\n    ‖ζ (ε • embed (m₁ - m₂))‖ ^ 2 * ‖ζ (ε • embed m₂)‖ ^ 2\n\n  let phi {F : Type} [NormedAddCommGroup F] (ζ : Space → F)\n      (ψ : Lattice → Lattice → ℝ) (ε q : ℝ) (n : Lattice) : ℝ :=\n    ∑' m : Lattice × Lattice, kernel ψ q n m.1 m.2 * cutoffWeight ζ ε m.1 m.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the kernel is given by\n\n$$\n\\begin{aligned}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n&= |2\\pi(n-m_1)|^2\\,\\psi(n-m_1,m_1)\n\\int_0^q e^{-|2\\pi(n-m_1)|^4(q-\\alpha)} \\\\\n&\\quad\\cdot\n\\left(\\int_{[0,\\alpha]^2}\ne^{-|2\\pi(m_1-m_2)|^4(q+\\alpha-2v_1)-|2\\pi m_2|^4(q+\\alpha-2v_2)}\n\\,dv_1\\,dv_2\\right)d\\alpha .\n\\end{aligned}\n$$",
+      "id": "kernel",
+      "lean_fragment": "  let timeIntegral (q L A B : ℝ) : ℝ :=\n    ∫ α in (0 : ℝ)..q, Real.exp (-L * (q - α)) *\n      ∫ v : ℝ × ℝ in Icc (0 : ℝ) α ×ˢ Icc (0 : ℝ) α,\n        Real.exp (-A * (q + α - 2 * v.1) - B * (q + α - 2 * v.2))\n\n  let kernel (ψ : Lattice → Lattice → ℝ) (q : ℝ) (n m₁ m₂ : Lattice) : ℝ :=\n    frequency (n - m₁) ^ 2 * ψ (n - m₁) m₁ *\n      timeIntegral q (frequency (n - m₁) ^ 4)\n        (frequency (m₁ - m₂) ^ 4) (frequency m₂ ^ 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Euclidean norm and the two choices of scalar field specify the conventions used here.\n\nThe cutoff is a smooth, compactly supported function $\\zeta:\\mathbb{R}^5\\to F$ with $\\zeta(0)=1$. Use the Euclidean norm for vectors, the absolute value for real scalars and the modulus for complex scalars.",
+      "id": "cutoff",
+      "lean_fragment": "  let SmoothCutoff {F : Type} [RCLike F] (ζ : Space → F) : Prop :=\n    ContDiff ℝ (⊤ : ℕ∞) ζ ∧ HasCompactSupport ζ ∧ ζ 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mask is a function $\\psi:(\\mathbb{Z}^5)^2\\to[0,1]$. For all $k_1,k_2\\in\\mathbb{Z}^5$, it satisfies\n\n$$\n\\psi(k_1,k_2)\\ne0\n\\ \\Longrightarrow\\\n\\frac{9}{64}|k_1|\\le |k_2|\\le \\frac{64}{9}|k_1|.\n$$\n",
+      "id": "mask",
+      "lean_fragment": "  let LegalMask (ψ : Lattice → Lattice → ℝ) : Prop :=\n    (∀ k l, 0 ≤ ψ k l ∧ ψ k l ≤ 1) ∧\n    ∀ k l, ψ k l ≠ 0 → (9 / 64 : ℝ) * length k ≤ length l ∧\n      length l ≤ (64 / 9 : ℝ) * length k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\ge0$ and $u\\in\\mathbb{Z}^5$, set\n\n$$\n\\Delta_\\epsilon(r,u)=\\phi_\\epsilon(r,u)-\\phi_\\epsilon(r,0).\n$$",
+      "id": "delta",
+      "lean_fragment": "  let delta {F : Type} [NormedAddCommGroup F] (ζ : Space → F)\n      (ψ : Lattice → Lattice → ℝ) (ε r : ℝ) (u : Lattice) : ℝ :=\n    phi ζ ψ ε r u - phi ζ ψ ε r 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each scalar field $F\\in\\{\\mathbb{R},\\mathbb{C}\\}$ and each fixed admissible cutoff $\\zeta$, ask whether there are real constants $C\\ge0$ and $\\delta>0$ for which the following bound holds for every admissible mask $\\psi$, every $r\\ge0$, every $u\\in\\mathbb{Z}^5$, and all $\\epsilon_1,\\epsilon_2>0$.\n\n$$\n\\left|\\Delta_{\\epsilon_2}(r,u)-\\Delta_{\\epsilon_1}(r,u)\\right|\n\\le C\\,|\\epsilon_2-\\epsilon_1|^\\delta.\n$$\n\nThe constants may depend on the fixed cutoff $\\zeta$. Use the same $\\zeta$ and $\\psi$ in both differences.",
+      "id": "uniformity",
+      "lean_fragment": "  let UniformEstimate {F : Type} [RCLike F] (ζ : Space → F) : Prop :=\n    ∃ C : ℝ, 0 ≤ C ∧ ∃ δ : ℝ, 0 < δ ∧\n      ∀ ψ : Lattice → Lattice → ℝ, LegalMask ψ →\n      ∀ r : ℝ, 0 ≤ r → ∀ u : Lattice, ∀ ε₁ ε₂ : ℝ, 0 < ε₁ → 0 < ε₂ →\n        |delta ζ ψ ε₂ r u - delta ζ ψ ε₁ r u| ≤ C * |ε₂ - ε₁| ^ δ\n\n  (∀ ζ : Space → ℝ, SmoothCutoff ζ → UniformEstimate ζ) ∧\n  (∀ ζ : Space → ℂ, SmoothCutoff ζ → UniformEstimate ζ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left|\\Delta_{\\epsilon_2}(r,u)-\\Delta_{\\epsilon_1}(r,u)\\right|\n\\le C\\,|\\epsilon_2-\\epsilon_1|^\\delta.\n$$",
+      "id": "estimate",
+      "lean_fragment": "  let UniformEstimate {F : Type} [RCLike F] (ζ : Space → F) : Prop :=\n    ∃ C : ℝ, 0 ≤ C ∧ ∃ δ : ℝ, 0 < δ ∧\n      ∀ ψ : Lattice → Lattice → ℝ, LegalMask ψ →\n      ∀ r : ℝ, 0 ≤ r → ∀ u : Lattice, ∀ ε₁ ε₂ : ℝ, 0 < ε₁ → 0 < ε₂ →\n        |delta ζ ψ ε₂ r u - delta ζ ψ ε₁ r u| ≤ C * |ε₂ - ε₁| ^ δ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ffb0d931355919fe28a0e7ed156597c8386cadb",
+  "reading": {
+    "en": {
+      "contribution": "The target retains the full ordered-pair series and the exact nested time integrals. It fixes the Euclidean norm and asks the uniform Hölder question for both real and complex cutoffs, with the constants chosen for each fixed cutoff.",
+      "credit": "Mathex posed the estimate in the second revision of Bound of series on MathOverflow. Trureturing later formalized a disproof of the full estimate under the stated Euclidean real and complex cutoff conventions.",
+      "motivation": "The question asks whether subtracting the value at zero output controls changes in the five-dimensional lattice series as the cutoff scale varies, uniformly over masks constrained only by frequency comparability.",
+      "statement": "For $q\\ge 0$, $n\\in\\mathbb{Z}^5$, and $\\epsilon>0$, define the cutoff series\n\n$$\n\\phi_\\epsilon(q,n)=\n\\sum_{(m_1,m_2)\\in(\\mathbb{Z}^5)^2}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n\\left|\\zeta\\bigl(\\epsilon(m_1-m_2)\\bigr)\\right|^2\n\\left|\\zeta(\\epsilon m_2)\\right|^2.\n$$\n\nwhere the kernel is given by\n\n$$\n\\begin{aligned}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n&= |2\\pi(n-m_1)|^2\\,\\psi(n-m_1,m_1)\n\\int_0^q e^{-|2\\pi(n-m_1)|^4(q-\\alpha)} \\\\\n&\\quad\\cdot\n\\left(\\int_{[0,\\alpha]^2}\ne^{-|2\\pi(m_1-m_2)|^4(q+\\alpha-2v_1)-|2\\pi m_2|^4(q+\\alpha-2v_2)}\n\\,dv_1\\,dv_2\\right)d\\alpha .\n\\end{aligned}\n$$\n\nFor $r\\ge0$ and $u\\in\\mathbb{Z}^5$, set\n\n$$\n\\Delta_\\epsilon(r,u)=\\phi_\\epsilon(r,u)-\\phi_\\epsilon(r,0).\n$$\n\nFor each scalar field $F\\in\\{\\mathbb{R},\\mathbb{C}\\}$ and each fixed admissible cutoff $\\zeta$, ask whether there are real constants $C\\ge0$ and $\\delta>0$ for which the following bound holds for every admissible mask $\\psi$, every $r\\ge0$, every $u\\in\\mathbb{Z}^5$, and all $\\epsilon_1,\\epsilon_2>0$.\n\n$$\n\\left|\\Delta_{\\epsilon_2}(r,u)-\\Delta_{\\epsilon_1}(r,u)\\right|\n\\le C\\,|\\epsilon_2-\\epsilon_1|^\\delta.\n$$\n\nThe constants may depend on the fixed cutoff $\\zeta$. Use the same $\\zeta$ and $\\psi$ in both differences.\n\nAdapted from mathex’s MathOverflow question under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
+      "title": "Is the five-dimensional lattice series uniformly Hölder in the cutoff scale after subtracting its value at zero output?"
+    },
+    "zh": {
+      "contribution": "该目标保留完整的有序格点对求和与原帖的嵌套时间积分，采用欧氏范数，分别对实值和复值截断函数询问一致的赫尔德估计。常数可随固定的截断函数而选取。",
+      "credit": "mathex 在 MathOverflow 的《级数的界》第二修订版提出该估计。Trureturing 随后在所述欧氏范数及实值和复值截断约定下给出了完整估计的形式化否证。",
+      "motivation": "此题检验减去零频输出处的值能否控制五维格点级数随截断尺度的变化，并要求对所有仅受频率可比性约束的掩膜使用一致的界。",
+      "statement": "对 $q\\ge0$、$n\\in\\mathbb{Z}^5$ 和 $\\epsilon>0$，定义截断级数\n\n$$\n\\phi_\\epsilon(q,n)=\n\\sum_{(m_1,m_2)\\in(\\mathbb{Z}^5)^2}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n\\left|\\zeta\\bigl(\\epsilon(m_1-m_2)\\bigr)\\right|^2\n\\left|\\zeta(\\epsilon m_2)\\right|^2.\n$$\n\n其中核函数为\n\n$$\n\\begin{aligned}\n\\mathcal{K}_\\psi(q,n,m_1,m_2)\n&= |2\\pi(n-m_1)|^2\\,\\psi(n-m_1,m_1)\n\\int_0^q e^{-|2\\pi(n-m_1)|^4(q-\\alpha)} \\\\\n&\\quad\\cdot\n\\left(\\int_{[0,\\alpha]^2}\ne^{-|2\\pi(m_1-m_2)|^4(q+\\alpha-2v_1)-|2\\pi m_2|^4(q+\\alpha-2v_2)}\n\\,dv_1\\,dv_2\\right)d\\alpha .\n\\end{aligned}\n$$\n\n对 $r\\ge0$ 和 $u\\in\\mathbb{Z}^5$，令\n\n$$\n\\Delta_\\epsilon(r,u)=\\phi_\\epsilon(r,u)-\\phi_\\epsilon(r,0).\n$$\n\n对每个标量域 $F\\in\\{\\mathbb{R},\\mathbb{C}\\}$ 及每个固定的合格截断函数 $\\zeta$，问是否存在实常数 $C\\ge0$ 和 $\\delta>0$，使下列估计对每个合格掩膜 $\\psi$、每个 $r\\ge0$、每个 $u\\in\\mathbb{Z}^5$ 和所有 $\\epsilon_1,\\epsilon_2>0$ 都成立。\n\n$$\n\\left|\\Delta_{\\epsilon_2}(r,u)-\\Delta_{\\epsilon_1}(r,u)\\right|\n\\le C\\,|\\epsilon_2-\\epsilon_1|^\\delta.\n$$\n\n常数可依赖于固定的截断函数 $\\zeta$。两个差值使用同一 $\\zeta$ 和同一 $\\psi$。\n\n改编自 mathex 的 MathOverflow 提问，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授权。",
+      "title": "五维格点级数减去零频输出后是否关于截断尺度一致 Hölder 连续？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-040920-6DC0-UniformCutoffBoundForTheFiveDimensionalLatticeSeries",
+  "review_scope": {
+    "boundary_cases": "The mask ratios are inclusive. All ordered pairs remain in the series, including zero modes. Time zero and coincident positive scales are covered, with scale zero excluded.",
+    "correspondence": {
+      "conclusion": "For each fixed admissible cutoff the source's affirmative estimate asks for constants valid simultaneously for every admissible mask, time, output and pair of scales, in each of the two scalar readings.",
+      "correspondence": "The complete quoted statement, frozen manuscript and Lean target agree on the summation indices, the three fourth-power rates, zero subtraction and the direction and order of the uniform comparison.",
+      "definitions": "The target reproduces the Euclidean lattice embedding, closed-square time integral, exact Fourier kernel, two squared cutoff factors, full ordered-pair sum and subtraction at zero output.",
+      "hypotheses": "The smooth normalized cutoff has compact support and the mask takes values in the closed unit interval with the stated one-way comparability constraint. Times in the estimate are nonnegative and both scales are positive.",
+      "reviewer": "site-review-WcTM0SW8r9WoOEScdPF9wEmdWPuQEx43WgMN722qIl4",
+      "scope": "The affirmative target covers the complete single question under the disclosed Euclidean, real and complex, and constant-typing conventions. Mathex receives source credit and the fixed Trureturing disproof receives prior-solution credit.",
+      "source_statement": "Mathex's MathOverflow question Bound of series, second revision, asks for the final uniform cutoff estimate after defining the difference from zero output. The fixed dossier quotes the complete question."
+    },
+    "dependencies": "The frozen target uses Mathlib for norms, smoothness, compact support, measure theory, summation and real powers. The fixed Trureturing declaration is a separate proof input.",
+    "domains": "The lattice has five integer coordinates and embeds in real Euclidean five-space. The cutoff can be real-valued or complex-valued, while the mask, kernel, series and final comparison are real.",
+    "nonvacuity": "Normalized smooth compact cutoffs exist, legal masks can be nonzero, and compact support at strictly positive scales gives finite lattice support so the series is a genuine finite-support sum.",
+    "preparer": "site-publication-9ffb0d931355919fe28a0e7ed156597c8386cadb",
+    "reviewer": "site-review-WcTM0SW8r9WoOEScdPF9wEmdWPuQEx43WgMN722qIl4",
+    "source_sha256": "67aa8a3d8fce7b20233dc84c34a7298313b6182d307ffd32a1da39ae83649011",
+    "target_digest": "bf43f48bd51b8450bd4594013549a502dacc34395f4a6f555a35dd2094dfc501"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "mathex"
+    ],
+    "locator": "Question 511715, second revision, final estimate after the definition of the zero-output difference",
+    "path": "README.md",
+    "prior_credit": "mathex posed the estimate on MathOverflow. The later Trureturing formalization refutes the full estimate with Euclidean vector norms and real and complex cutoff readings.",
+    "revision": "9ffb0d931355919fe28a0e7ed156597c8386cadb",
+    "sha256": "67aa8a3d8fce7b20233dc84c34a7298313b6182d307ffd32a1da39ae83649011"
+  },
+  "source_digest": "67aa8a3d8fce7b20233dc84c34a7298313b6182d307ffd32a1da39ae83649011",
+  "sources": {
+    "README.md": {
+      "sha256": "67aa8a3d8fce7b20233dc84c34a7298313b6182d307ffd32a1da39ae83649011"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let Lattice := Fin 5 → ℤ\n  let Space := EuclideanSpace ℝ (Fin 5)\n\n  let embed (k : Lattice) : Space := WithLp.toLp 2 (fun i => (k i : ℝ))\n\n  let length (k : Lattice) : ℝ := ‖embed k‖\n\n  let frequency (k : Lattice) : ℝ := ‖(2 * Real.pi) • embed k‖\n\n  let LegalMask (ψ : Lattice → Lattice → ℝ) : Prop :=\n    (∀ k l, 0 ≤ ψ k l ∧ ψ k l ≤ 1) ∧\n    ∀ k l, ψ k l ≠ 0 → (9 / 64 : ℝ) * length k ≤ length l ∧\n      length l ≤ (64 / 9 : ℝ) * length k\n\n  let timeIntegral (q L A B : ℝ) : ℝ :=\n    ∫ α in (0 : ℝ)..q, Real.exp (-L * (q - α)) *\n      ∫ v : ℝ × ℝ in Icc (0 : ℝ) α ×ˢ Icc (0 : ℝ) α,\n        Real.exp (-A * (q + α - 2 * v.1) - B * (q + α - 2 * v.2))\n\n  let kernel (ψ : Lattice → Lattice → ℝ) (q : ℝ) (n m₁ m₂ : Lattice) : ℝ :=\n    frequency (n - m₁) ^ 2 * ψ (n - m₁) m₁ *\n      timeIntegral q (frequency (n - m₁) ^ 4)\n        (frequency (m₁ - m₂) ^ 4) (frequency m₂ ^ 4)\n\n  let cutoffWeight {F : Type} [NormedAddCommGroup F] (ζ : Space → F)\n      (ε : ℝ) (m₁ m₂ : Lattice) : ℝ :=\n    ‖ζ (ε • embed (m₁ - m₂))‖ ^ 2 * ‖ζ (ε • embed m₂)‖ ^ 2\n\n  let phi {F : Type} [NormedAddCommGroup F] (ζ : Space → F)\n      (ψ : Lattice → Lattice → ℝ) (ε q : ℝ) (n : Lattice) : ℝ :=\n    ∑' m : Lattice × Lattice, kernel ψ q n m.1 m.2 * cutoffWeight ζ ε m.1 m.2\n\n  let delta {F : Type} [NormedAddCommGroup F] (ζ : Space → F)\n      (ψ : Lattice → Lattice → ℝ) (ε r : ℝ) (u : Lattice) : ℝ :=\n    phi ζ ψ ε r u - phi ζ ψ ε r 0\n\n  let SmoothCutoff {F : Type} [RCLike F] (ζ : Space → F) : Prop :=\n    ContDiff ℝ (⊤ : ℕ∞) ζ ∧ HasCompactSupport ζ ∧ ζ 0 = 1\n\n  let UniformEstimate {F : Type} [RCLike F] (ζ : Space → F) : Prop :=\n    ∃ C : ℝ, 0 ≤ C ∧ ∃ δ : ℝ, 0 < δ ∧\n      ∀ ψ : Lattice → Lattice → ℝ, LegalMask ψ →\n      ∀ r : ℝ, 0 ≤ r → ∀ u : Lattice, ∀ ε₁ ε₂ : ℝ, 0 < ε₁ → 0 < ε₂ →\n        |delta ζ ψ ε₂ r u - delta ζ ψ ε₁ r u| ≤ C * |ε₂ - ε₁| ^ δ\n\n  (∀ ζ : Space → ℝ, SmoothCutoff ζ → UniformEstimate ζ) ∧\n  (∀ ζ : Space → ℂ, SmoothCutoff ζ → UniformEstimate ζ)\n",
+    "state": "preparing",
+    "target_digest": "bf43f48bd51b8450bd4594013549a502dacc34395f4a6f555a35dd2094dfc501"
+  },
+  "target_id": "proposition"
+}
